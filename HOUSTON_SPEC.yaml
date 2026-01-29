@@ -1,0 +1,243 @@
+# Houston Preflight - App Launch Safety Scanner
+# Complete Product Specification
+# Version: 1.0.0
+# Created: January 29, 2026
+
+product:
+  name: "Houston Preflight"
+  tagline: "Mission Control for App Launches"
+  description: "Preflight safety scanner that detects critical security vulnerabilities before deployment"
+  positioning: "Built for founders, indie devs, and AI-built projects without dedicated security teams"
+  
+core_concept:
+  metaphor: "Mission control preflight check"
+  user_promise: "Houston, we don't have a problem"
+  target_users:
+    - Solo founders building with AI
+    - Non-technical indie makers
+    - AI-generated codebases
+    - Startups without security teams
+
+architecture:
+  approach: "Next.js + AI agent workflow"
+  deployment: "Vercel"
+  ai_integration: "Claude API for analysis"
+  no_code_friendly: true
+  
+user_flow:
+  input_methods:
+    - github_url: "Paste GitHub repo URL"
+    - file_upload: "Drag and drop project files (zip)"
+    - vercel_integration: "Connect Vercel project (future)"
+  
+  scanning_process:
+    1:
+      step: "Tech Stack Detection"
+      action: "Identify frameworks, dependencies, runtime"
+      priority: "Focus on Next.js, Node.js, React"
+    
+    2:
+      step: "Vulnerability Database Check"
+      action: "Query CVE databases for known issues"
+      sources:
+        - "npm audit"
+        - "GitHub Advisory Database"
+        - "Snyk vulnerability DB"
+    
+    3:
+      step: "Configuration Audit"
+      checks:
+        - "Exposed secrets in .env files"
+        - "Missing security headers"
+        - "Public .git directories"
+        - "Debug mode enabled in production"
+        - "Default admin credentials"
+        - "Unprotected API routes"
+    
+    4:
+      step: "AI Security Analysis"
+      action: "Claude analyzes code patterns for security anti-patterns"
+      patterns:
+        - "SQL injection vulnerabilities"
+        - "XSS potential"
+        - "Insecure authentication"
+        - "Data exposure risks"
+  
+  output_report:
+    format: "Visual dashboard"
+    sections:
+      launch_status:
+        options:
+          - "✅ SAFE TO LAUNCH"
+          - "⚠️ CAUTION ADVISED"
+          - "🚨 DO NOT LAUNCH"
+      
+      severity_breakdown:
+        critical: "10/10 show-stoppers"
+        high: "7-9/10 serious issues"
+        medium: "4-6/10 worth fixing"
+        low: "1-3/10 nice to have"
+      
+      detailed_findings:
+        per_issue:
+          - issue_name
+          - severity_score
+          - why_it_matters
+          - how_to_fix
+          - estimated_fix_time
+
+features:
+  mvp_v1:
+    - name: "GitHub URL Scanner"
+      description: "Paste repo URL, get instant scan"
+    
+    - name: "npm Audit Integration"
+      description: "Detect outdated/vulnerable packages"
+    
+    - name: "Secrets Detection"
+      description: "Find exposed API keys, tokens, passwords"
+    
+    - name: "Security Headers Check"
+      description: "Verify CSP, HSTS, X-Frame-Options"
+    
+    - name: "Launch Report Dashboard"
+      description: "Clean visual report with action items"
+  
+  future_features:
+    - name: "CI/CD Integration"
+      description: "Auto-scan on deployment pipelines"
+    
+    - name: "Vercel Integration"
+      description: "One-click scan for Vercel projects"
+    
+    - name: "Auto-Fix Suggestions"
+      description: "Generate PRs to fix issues"
+    
+    - name: "Scheduled Monitoring"
+      description: "Continuous security monitoring"
+
+tech_stack:
+  frontend:
+    framework: "Next.js 14 (App Router)"
+    styling: "Tailwind CSS"
+    animations: "Framer Motion"
+    ui_components: "shadcn/ui"
+  
+  backend:
+    api: "Next.js API routes"
+    ai: "Anthropic Claude API"
+    vulnerability_db: "GitHub Advisory Database API"
+  
+  deployment:
+    platform: "Vercel"
+    domain: "houstonpreflight.com (suggested)"
+  
+  integrations:
+    - "GitHub API"
+    - "npm registry"
+    - "Anthropic Claude API"
+
+design_system:
+  aesthetic: "Mission control / aerospace"
+  colors:
+    primary: "#0A192F (space navy)"
+    accent: "#64FFDA (mission green)"
+    warning: "#FFB800 (alert yellow)"
+    danger: "#FF5555 (critical red)"
+    success: "#00FF88 (go green)"
+  
+  typography:
+    headings: "Space Grotesk"
+    body: "Inter"
+    code: "JetBrains Mono"
+  
+  components:
+    - name: "Launch Status Card"
+      style: "Large hero card with animated status"
+    
+    - name: "Vulnerability List"
+      style: "Collapsible accordion with severity badges"
+    
+    - name: "Fix Instructions"
+      style: "Code snippets with copy button"
+
+ai_orchestration:
+  method: "Ralph Wiggum loop technique"
+  workflow:
+    1: "Human provides specification (this file)"
+    2: "AI agent builds initial implementation"
+    3: "Agent runs tests and validates"
+    4: "Loop continues until completion criteria met"
+  
+  completion_criteria:
+    - "All MVP features implemented"
+    - "GitHub URL scanning functional"
+    - "Report generation working"
+    - "Deployed to Vercel"
+    - "No critical errors"
+
+monetization:
+  model: "Freemium"
+  free_tier:
+    - "3 scans per month"
+    - "Public repo scanning only"
+    - "Basic vulnerability detection"
+  
+  pro_tier:
+    price: "$19/month"
+    features:
+      - "Unlimited scans"
+      - "Private repo scanning"
+      - "AI security analysis"
+      - "Priority support"
+      - "CI/CD integration"
+
+success_metrics:
+  launch_goals:
+    - "100 free scans in first week"
+    - "10 Product Hunt upvotes"
+    - "5 paying customers in first month"
+  
+  key_metrics:
+    - "Scans per day"
+    - "Critical vulnerabilities found"
+    - "Conversion rate (free to paid)"
+    - "User retention"
+
+marketing_positioning:
+  taglines:
+    - "Mission Control for App Launches"
+    - "Don't Ship 10/10 Vulnerabilities"
+    - "Preflight Check for Indie Hackers"
+  
+  target_channels:
+    - "Product Hunt launch"
+    - "Indie Hackers community"
+    - "Twitter/X (dev community)"
+    - "Reddit (r/webdev, r/startups)"
+  
+  key_messages:
+    - "Built for non-coders who use AI to build"
+    - "Catch critical bugs before they go live"
+    - "Security scanning without the complexity"
+
+next_steps:
+  immediate:
+    - "Review this specification"
+    - "Run Ralph loop to build MVP"
+    - "Deploy to Vercel"
+  
+  week_1:
+    - "Test with real projects"
+    - "Refine scanning accuracy"
+    - "Design polish"
+  
+  week_2:
+    - "Soft launch to friends"
+    - "Gather feedback"
+    - "Product Hunt prep"
+  
+  month_1:
+    - "Public launch"
+    - "Content marketing"
+    - "First paying customers"
